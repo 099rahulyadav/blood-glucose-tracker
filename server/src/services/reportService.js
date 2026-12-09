@@ -56,4 +56,6 @@ export function getMonthToDateReport(userId, date) {
 }
 
 export function getPreviousMonthlyReport(userId, date) {
- 
+  const { startDate, endDate } = previousMonthRange(date);
+  return buildReport(userId, startDate, endDate);
+}

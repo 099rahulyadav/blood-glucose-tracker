@@ -1,4 +1,4 @@
-import bcrypt from 'bcryptjs';
+import bcrypt from 'bcrypt';
 import { query } from '../db/pool.js';
 import { AppError, validationError } from '../utils/errors.js';
 import { signToken } from '../middleware/auth.js';

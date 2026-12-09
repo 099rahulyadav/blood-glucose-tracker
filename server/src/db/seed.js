@@ -1,4 +1,4 @@
-import bcrypt from 'bcryptjs';
+import bcrypt from 'bcrypt';
 import { fileURLToPath } from 'node:url';
 import { pool, query } from './pool.js';
 import { migrate } from './migrate.js';

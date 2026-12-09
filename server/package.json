@@ -1,7 +1,6 @@
 {
   "name": "sweety-server",
   "version": "1.0.0",
-  "main": "src/server.js",
   "scripts": {
     "test": "node --test tests/*.test.js",
     "dev": "node --watch src/server.js",
@@ -12,12 +11,11 @@
   "description": "",
   "type": "module",
   "dependencies": {
-    "bcryptjs": "3.0.3",
+    "bcrypt": "6.0.0",
     "cors": "2.8.6",
     "dotenv": "18.0.10",
     "express": "5.3.0",
     "jsonwebtoken": "9.0.3",
-    "pg": "8.23.1",
-    "sweety-blood-glucose-tracker": "file:.."
+    "pg": "8.23.1"
   }
 }
