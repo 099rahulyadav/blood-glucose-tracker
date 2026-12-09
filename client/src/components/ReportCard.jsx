@@ -6,40 +6,48 @@ function formatRange(report) {
 }
 
 export default function ReportCard({ title, report, daily = false }) {
+  const hasReadings = report.stats.count > 0;
+
   return (
     <article className="report-card">
       <div className="report-card-header">
-        <h3>{title}</h3>
-        <span>{formatRange(report)}</span>
+        <div>
+          <h3>{title}</h3>
+          <span>{formatRange(report)}</span>
+        </div>
+        <span className="report-leaf" aria-hidden="true">✦</span>
       </div>
 
-      {report.stats.count === 0 ? (
+      {!hasReadings ? (
         <p className="empty-state compact">No readings recorded in this period yet.</p>
       ) : (
         <>
-          <dl className="stats-grid">
-            <div>
-              <dt>Highest</dt>
-              <dd>{report.stats.highest} <span>mg/dl</span></dd>
+          <div className="report-overview">
+            <div className="average-orb" aria-label={`Average ${report.stats.average.toFixed(1)} mg per deciliter`}>
+              <strong>{report.stats.average.toFixed(1)}</strong>
+              <span>avg mg/dl</span>
             </div>
-            <div>
-              <dt>Lowest</dt>
-              <dd>{report.stats.lowest} <span>mg/dl</span></dd>
-            </div>
-            <div>
-              <dt>Average</dt>
-              <dd>{report.stats.average.toFixed(1)} <span>mg/dl</span></dd>
-            </div>
-            <div>
-              <dt>Readings</dt>
-              <dd>{report.stats.count}</dd>
-            </div>
-          </dl>
+            <dl className="stats-grid">
+              <div>
+                <dt>Highest</dt>
+                <dd>{report.stats.highest} <span>mg/dl</span></dd>
+              </div>
+              <div>
+                <dt>Lowest</dt>
+                <dd>{report.stats.lowest} <span>mg/dl</span></dd>
+              </div>
+              <div>
+                <dt>Readings</dt>
+                <dd>{report.stats.count}</dd>
+              </div>
+            </dl>
+          </div>
 
           {daily && (
             <ul className="daily-readings">
               {report.readings.map((reading) => (
                 <li key={reading.id}>
+                  <span className="slot-dot" aria-hidden="true" />
                   <span>{reading.slot}</span>
                   <strong>{reading.value} mg/dl</strong>
                 </li>
