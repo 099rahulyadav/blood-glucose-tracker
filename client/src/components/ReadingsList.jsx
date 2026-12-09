@@ -1,0 +1,49 @@
+import { formatDisplayDate } from '../utils.js';
+
+export default function ReadingsList({ readings, loading, onEdit, onDelete }) {
+  return (
+    <section className="panel readings-panel" aria-labelledby="readings-title">
+      <div className="panel-heading">
+        <div>
+          <p className="eyebrow">History</p>
+          <h2 id="readings-title">Your readings</h2>
+        </div>
+      </div>
+
+      {loading ? (
+        <p className="empty-state">Loading readings…</p>
+      ) : readings.length === 0 ? (
+        <div className="empty-state">
+          <strong>No readings yet.</strong>
+          <p>Add your first glucose reading using the form.</p>
+        </div>
+      ) : (
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Slot</th>
+                <th>Value</th>
+                <th className="actions-column">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {readings.map((reading) => (
+                <tr key={reading.id}>
+                  <td>{formatDisplayDate(reading.reading_date)}</td>
+                  <td>{reading.slot}</td>
+                  <td><strong>{reading.value}</strong> mg/dl</td>
+                  <td className="row-actions">
+                    <button type="button" className="secondary-button" onClick={() => onEdit(reading)}>Edit</button>
+                    <button type="button" className="danger-button" onClick={() => onDelete(reading)}>Delete</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
