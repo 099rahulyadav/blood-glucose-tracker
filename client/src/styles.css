@@ -1438,3 +1438,9 @@ td strong {
   font-size: 0.64rem;
   font-weight: 800;
 }
+
+.readings-panel .pagination {
+  margin-top: 1rem;
+  border-top: 1px solid rgba(67, 103, 91, 0.08);
+  padding-top: 0.85rem;
+}

@@ -1,6 +1,6 @@
 import { formatDisplayDate } from '../utils.js';
 
-export default function ReadingsList({ readings, loading, onEdit, onDelete }) {
+export default function ReadingsList({ readings, loading, pagination, onPageChange, onEdit, onDelete }) {
   return (
     <section className="panel readings-panel" aria-labelledby="readings-title">
       <div className="panel-heading">
@@ -43,6 +43,23 @@ export default function ReadingsList({ readings, loading, onEdit, onDelete }) {
             </tbody>
           </table>
         </div>
+      )}
+
+      {pagination.totalPages > 1 && (
+        <nav className="pagination" aria-label="Reading pages">
+          <button type="button" className="secondary-button" disabled={pagination.page <= 1} onClick={() => onPageChange(pagination.page - 1)}>
+            Previous
+          </button>
+          <span>Page {pagination.page} of {pagination.totalPages}</span>
+          <button
+            type="button"
+            className="secondary-button"
+            disabled={pagination.page >= pagination.totalPages}
+            onClick={() => onPageChange(pagination.page + 1)}
+          >
+            Next
+          </button>
+        </nav>
       )}
     </section>
   );

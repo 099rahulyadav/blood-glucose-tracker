@@ -142,25 +142,11 @@ export default function Dashboard({ auth, onLogout }) {
               <ReadingsList
                 readings={readings}
                 loading={loading}
+                pagination={pagination}
+                onPageChange={setPage}
                 onEdit={setEditingReading}
                 onDelete={handleDelete}
               />
-              {pagination.totalPages > 1 && (
-                <nav className="pagination" aria-label="Reading pages">
-                  <button type="button" className="secondary-button" disabled={page <= 1} onClick={() => setPage(page - 1)}>
-                    Previous
-                  </button>
-                  <span>Page {pagination.page} of {pagination.totalPages}</span>
-                  <button
-                    type="button"
-                    className="secondary-button"
-                    disabled={page >= pagination.totalPages}
-                    onClick={() => setPage(page + 1)}
-                  >
-                    Next
-                  </button>
-                </nav>
-              )}
             </div>
           </div>
 
