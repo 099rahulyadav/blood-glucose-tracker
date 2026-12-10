@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { apiRequest } from '../api/client.js';
 import { gsap, prefersReducedMotion, useGSAP } from '../animation.js';
+import PasswordInput from './PasswordInput.jsx';
 
 export default function AuthPage({ onAuthenticated }) {
   const container = useRef(null);
@@ -140,18 +141,17 @@ export default function AuthPage({ onAuthenticated }) {
             />
           </label>
 
-          <label htmlFor="password">
-            Password
-            <input
+          <div className="field-group">
+            <label htmlFor="password">Password</label>
+            <PasswordInput
               id="password"
               name="password"
-              type="password"
               autoComplete={isRegister ? 'new-password' : 'current-password'}
               value={form.password}
               onChange={updateField}
               disabled={submitting}
             />
-          </label>
+          </div>
 
           {error && <p className="error-message" role="alert">{error}</p>}
 
