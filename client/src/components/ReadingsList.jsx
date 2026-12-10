@@ -31,10 +31,10 @@ export default function ReadingsList({ readings, loading, onEdit, onDelete }) {
             <tbody>
               {readings.map((reading) => (
                 <tr key={reading.id}>
-                  <td>{formatDisplayDate(reading.reading_date)}</td>
-                  <td>{reading.slot}</td>
-                  <td><strong>{reading.value}</strong> mg/dl</td>
-                  <td className="row-actions">
+                  <td data-label="Date">{formatDisplayDate(reading.reading_date)}</td>
+                  <td data-label="Slot">{reading.slot}</td>
+                  <td data-label="Value"><span className="value-text"><strong>{reading.value}</strong> mg/dl</span></td>
+                  <td data-label="Actions" className="row-actions">
                     <button type="button" className="secondary-button" onClick={() => onEdit(reading)}>Edit</button>
                     <button type="button" className="danger-button" onClick={() => onDelete(reading)}>Delete</button>
                   </td>

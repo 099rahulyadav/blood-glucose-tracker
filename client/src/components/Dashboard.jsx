@@ -7,6 +7,15 @@ import ReportsPanel from './ReportsPanel.jsx';
 
 const PAGE_SIZE = 10;
 
+function PowerOffIcon() {
+  return (
+    <svg className="power-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3v8" />
+      <path d="M6.3 6.4a8 8 0 1 0 11.4 0" />
+    </svg>
+  );
+}
+
 export default function Dashboard({ auth, onLogout }) {
   const container = useRef(null);
   const [readings, setReadings] = useState([]);
@@ -90,7 +99,10 @@ export default function Dashboard({ auth, onLogout }) {
         </div>
         <div className="user-menu">
           <span>Hi, {auth.user.name}</span>
-          <button type="button" className="secondary-button" onClick={onLogout}>Log out</button>
+          <button type="button" className="secondary-button logout-button" aria-label="Log out" onClick={onLogout}>
+            <PowerOffIcon />
+            <span className="logout-text">Log out</span>
+          </button>
         </div>
       </header>
 
@@ -152,7 +164,7 @@ export default function Dashboard({ auth, onLogout }) {
             </div>
           </div>
 
-          <div data-animate>
+          <div className="reports-column" data-animate>
             <ReportsPanel token={auth.token} refreshKey={refreshKey} />
           </div>
         </div>
