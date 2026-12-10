@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getUserById, loginUser, registerUser } from '../services/userService.js';
+import { getUserById, loginUser, registerUser, updateUserProfile } from '../services/userService.js';
 import { requireAuth } from '../middleware/auth.js';
 
 export const authRouter = Router();
@@ -16,4 +16,9 @@ authRouter.post('/login', async (req, res) => {
 
 authRouter.get('/me', requireAuth, async (req, res) => {
   res.json({ user: await getUserById(req.user.id) });
+});
+
+authRouter.put('/profile', requireAuth, async (req, res) => {
+  const user = await updateUserProfile(req.user.id, req.body || {});
+  res.json({ user });
 });

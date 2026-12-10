@@ -40,11 +40,17 @@ export async function seed() {
   const passwordHash = await bcrypt.hash('Password123!', config.bcryptRounds);
 
   const userResult = await query(
-    `INSERT INTO users (name, email, password_hash)
-     VALUES ($1, $2, $3)
-     ON CONFLICT (email) DO UPDATE SET name = EXCLUDED.name
+    `INSERT INTO users (name, email, password_hash, phone, date_of_birth, gender, diabetes_type, diagnosis_year)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+     ON CONFLICT (email) DO UPDATE SET
+       name = EXCLUDED.name,
+       phone = EXCLUDED.phone,
+       date_of_birth = EXCLUDED.date_of_birth,
+       gender = EXCLUDED.gender,
+       diabetes_type = EXCLUDED.diabetes_type,
+       diagnosis_year = EXCLUDED.diagnosis_year
      RETURNING id, email`,
-    ['Demo Patient', email, passwordHash],
+    ['Demo Patient', email, passwordHash, '+1 555 010 1234', '1988-04-12', 'female', 'type-2', 2018],
   );
   const user = userResult.rows[0];
 

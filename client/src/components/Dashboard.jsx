@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiRequest } from '../api/client.js';
 import { gsap, prefersReducedMotion, useGSAP } from '../animation.js';
+import ProfileModal from './ProfileModal.jsx';
 import ReadingForm from './ReadingForm.jsx';
 import ReadingsList from './ReadingsList.jsx';
 import ReportsPanel from './ReportsPanel.jsx';
@@ -32,7 +33,16 @@ function BrandMark() {
   );
 }
 
-export default function Dashboard({ auth, onLogout }) {
+function profileInitials(name) {
+  return (name || 'S')
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('') || 'S';
+}
+
+export default function Dashboard({ auth, onLogout, onProfileUpdated }) {
   const container = useRef(null);
   const [readings, setReadings] = useState([]);
   const [pagination, setPagination] = useState({ page: 1, totalPages: 0, total: 0 });
@@ -42,6 +52,7 @@ export default function Dashboard({ auth, onLogout }) {
   const [error, setError] = useState('');
   const [refreshKey, setRefreshKey] = useState(0);
   const [headerHidden, setHeaderHidden] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -135,6 +146,10 @@ export default function Dashboard({ auth, onLogout }) {
         </div>
         <div className="user-menu">
           <span>Hi, {auth.user.name}</span>
+          <button type="button" className="profile-trigger" aria-label="Open profile" onClick={() => setProfileOpen(true)}>
+            <span className="profile-avatar" aria-hidden="true">{profileInitials(auth.user.name)}</span>
+            <span className="profile-trigger-text">Profile</span>
+          </button>
           <button type="button" className="secondary-button logout-button" aria-label="Log out" onClick={onLogout}>
             <PowerOffIcon />
             <span className="logout-text">Log out</span>
@@ -191,6 +206,15 @@ export default function Dashboard({ auth, onLogout }) {
           </div>
         </div>
       </main>
+
+      {profileOpen && (
+        <ProfileModal
+          token={auth.token}
+          user={auth.user}
+          onClose={() => setProfileOpen(false)}
+          onProfileUpdated={onProfileUpdated}
+        />
+      )}
     </div>
   );
 }

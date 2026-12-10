@@ -9,6 +9,7 @@ The interface uses a minimal wellness direction informed by current Dribbble and
 - Registration and login with JWT authentication
 - Passwords hashed with `bcrypt`
 - User-scoped readings: patients only see their own data
+- Editable profile details stored per user: phone, birth date, gender, diabetes type, and diagnosis year
 - Create, view, edit, and delete glucose readings
 - Four supported slots:
   - Morning (fasting)
@@ -193,7 +194,8 @@ All reading and report endpoints require `Authorization: Bearer <token>`.
 | --- | --- | --- |
 | `POST` | `/api/auth/register` | Register and receive a token |
 | `POST` | `/api/auth/login` | Log in and receive a token |
-| `GET` | `/api/auth/me` | Get the current user |
+| `GET` | `/api/auth/me` | Get the current user and profile |
+| `PUT` | `/api/auth/profile` | Update basic profile information |
 | `GET` | `/api/readings?page=1&limit=20` | List own readings with pagination |
 | `POST` | `/api/readings` | Create a reading |
 | `PUT` | `/api/readings/:id` | Update an owned reading |

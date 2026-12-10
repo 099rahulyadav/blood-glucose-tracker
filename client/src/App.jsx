@@ -25,9 +25,18 @@ export default function App() {
     setAuth(null);
   }, []);
 
+  const handleProfileUpdated = useCallback((user) => {
+    setAuth((current) => {
+      if (!current) return current;
+      const next = { ...current, user: { ...current.user, ...user } };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      return next;
+    });
+  }, []);
+
   if (!auth?.token) {
     return <AuthPage onAuthenticated={handleAuthenticated} />;
   }
 
-  return <Dashboard auth={auth} onLogout={handleLogout} />;
+  return <Dashboard auth={auth} onLogout={handleLogout} onProfileUpdated={handleProfileUpdated} />;
 }
