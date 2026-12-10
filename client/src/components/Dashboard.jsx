@@ -16,6 +16,22 @@ function PowerOffIcon() {
   );
 }
 
+function BrandMark() {
+  return (
+    <svg className="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+      <path
+        className="brand-drop"
+        d="M24 4.5c5.8 7.4 11.5 13.7 11.5 21a11.5 11.5 0 1 1-23 0c0-7.3 5.7-13.6 11.5-21Z"
+      />
+      <path
+        className="brand-leaf"
+        d="M18.5 28.5c5.8-.3 10-4.6 11.5-11.5-5.8.3-10 4.6-11.5 11.5Z"
+      />
+      <path className="brand-vein" d="M19 28c3.8-1.7 7-5 9-9.5" />
+    </svg>
+  );
+}
+
 export default function Dashboard({ auth, onLogout }) {
   const container = useRef(null);
   const [readings, setReadings] = useState([]);
@@ -25,6 +41,26 @@ export default function Dashboard({ auth, onLogout }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [refreshKey, setRefreshKey] = useState(0);
+  const [headerHidden, setHeaderHidden] = useState(false);
+
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
+
+    function handleScroll() {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY < 16) {
+        setHeaderHidden(false);
+      } else if (currentScrollY > lastScrollY + 6) {
+        setHeaderHidden(true);
+      } else if (currentScrollY < lastScrollY - 6) {
+        setHeaderHidden(false);
+      }
+      lastScrollY = currentScrollY;
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useGSAP(() => {
     if (prefersReducedMotion()) return;
@@ -89,9 +125,9 @@ export default function Dashboard({ auth, onLogout }) {
 
   return (
     <div className="app-shell" ref={container}>
-      <header className="topbar" data-animate>
+      <header className={`topbar${headerHidden ? ' topbar-hidden' : ''}`} data-animate>
         <div className="brand">
-          <span className="brand-mark">S</span>
+          <span className="brand-mark"><BrandMark /></span>
           <div>
             <strong>Sweety</strong>
             <span>Mindful glucose care</span>
