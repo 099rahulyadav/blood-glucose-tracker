@@ -186,6 +186,20 @@ npm run build
 
 Never commit a real `.env` file or production secrets.
 
+## Deployment (Vercel)
+
+Live app: https://sweety-glucose-tracker-lemon.vercel.app
+Live API: https://sweety-api-nine.vercel.app/api/health
+
+The repository is deployed as two Vercel projects connected to this GitHub repo:
+
+| Project | Root Directory | Notes |
+| --- | --- | --- |
+| `sweety-glucose-tracker` | `client` | Vite preset; needs `VITE_API_BASE_URL=https://<api-domain>/api` |
+| `sweety-api` | `server` | Express app exported from `server/api/index.js`; `server/vercel.json` rewrites every path to that function |
+
+API environment variables on Vercel: `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `BCRYPT_SALT_ROUNDS`, `NODE_ENV=production`, and `CLIENT_ORIGIN` set to the exact frontend origin (no trailing slash). Do not set `PORT`.
+
 ## API overview
 
 All reading and report endpoints require `Authorization: Bearer <token>`.
